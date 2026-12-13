@@ -1,0 +1,42 @@
+name: Wear OS build
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master, "feat/standalone-wear-libreview"]
+  workflow_dispatch:
+
+jobs:
+  wear-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Provide CI-only Gradle properties
+        run: |
+          cat > local.properties <<'EOF'
+          releasePath=/tmp/gdh-release
+          DEXCOM_APPLICATION_ID="ci"
+          DEXCOM_APPLICATION_ID_APAC="ci"
+          NIGHTSCOUT_DEBUG_SERVER="https://example.invalid"
+          EOF
+
+      - name: Build Wear OS debug APK
+        run: ./gradlew --no-daemon :wear:assembleDebug
+
+      - name: Run Wear and common unit tests
+        run: ./gradlew --no-daemon :wear:testDebugUnitTest :common:testDebugUnitTest
