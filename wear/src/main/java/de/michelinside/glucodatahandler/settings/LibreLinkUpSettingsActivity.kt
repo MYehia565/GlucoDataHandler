@@ -2,6 +2,7 @@ package de.michelinside.glucodatahandler.settings
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import de.michelinside.glucodatahandler.R
 import de.michelinside.glucodatahandler.common.preferences.SourceLibreLinkUp
 
@@ -18,8 +19,9 @@ class LibreLinkUpSettingsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_librelinkup_settings)
 
         if (savedInstanceState == null) {
+            val settingsFragment: Fragment = SourceLibreLinkUp()
             supportFragmentManager.beginTransaction()
-                .replace(R.id.libreSettingsContainer, SourceLibreLinkUp())
+                .replace(R.id.libreSettingsContainer, settingsFragment)
                 .commit()
         }
     }
