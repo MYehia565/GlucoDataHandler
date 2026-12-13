@@ -38,7 +38,9 @@ This innovative app receives data from various sources and visualizes it clearly
 * **Wear OS Integration:**
     * Provides several **complications** for Wear OS.
     * Receive alarms directly on your watch.
-    * **IMPORTANT NOTE:** GDH is not a standalone Wear OS app. The phone app is required for setup.
+    * Configure LibreLinkUp credentials and select the LibreLinkUp patient directly on the watch.
+    * The Wear OS app can retrieve LibreLinkUp cloud readings independently over the watch's Wi-Fi or mobile network; a paired phone is not required for this source.
+    * Other phone-local integrations (such as AndroidAPS, Juggluco and xDrip+ running on a phone) still require their respective phone-side data path.
 
 * **WatchDrip+ Support:** Use GDH with specific Mi Band, Xiaomi Smart Band and Amazfit devices.
 * **Garmin and Fitbit** support (providing web service in xDrip+ format)
