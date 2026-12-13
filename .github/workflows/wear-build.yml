@@ -41,3 +41,11 @@ jobs:
 
       - name: Run Wear and common unit tests
         run: ./gradlew --no-daemon :wear:testDebugUnitTest :common:testDebugUnitTest
+
+      - name: Upload Wear debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlucoDataHandler-Wear-debug
+          path: wear/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
