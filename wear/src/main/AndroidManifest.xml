@@ -74,6 +74,17 @@
                 android:value=".WearActivity" />
         </activity>
         <activity
+            android:name=".settings.LibreLinkUpSettingsActivity"
+            android:label="@string/src_cat_libreview"
+            android:launchMode="singleTop"
+            android:parentActivityName=".settings.SourcesActivity"
+            android:theme="@style/Theme.GlucoDataHandler"
+            android:taskAffinity="">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".settings.SourcesActivity" />
+        </activity>
+        <activity
             android:name=".settings.SettingsActivity"
             android:launchMode="singleTop"
             android:parentActivityName=".WearActivity"
