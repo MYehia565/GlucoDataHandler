@@ -36,6 +36,12 @@
                 android:textAlignment="textStart"
                 android:textSize="18sp" />
 
+            <Button
+                android:id="@+id/buttonLibreSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/src_cat_libreview" />
+
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchLibreSource"
                 android:layout_width="match_parent"
