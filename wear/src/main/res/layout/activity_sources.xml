@@ -10,16 +10,16 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:fillViewport="true"
         android:focusable="true"
         android:focusableInTouchMode="true"
         android:padding="10dp">
-        <requestFocus/>
+
         <LinearLayout
             android:id="@+id/frameLayout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center|top"
             android:paddingTop="30dp"
@@ -40,7 +40,11 @@
                 android:id="@+id/buttonLibreSettings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/src_cat_libreview" />
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:minHeight="48dp"
+                android:visibility="visible"
+                android:text="Configure LibreLinkUp" />
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchLibreSource"
@@ -69,6 +73,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/src_cat_medtrum"
                 android:textAlignment="viewStart" />
-    </LinearLayout>
+        </LinearLayout>
     </ScrollView>
 </androidx.wear.widget.BoxInsetLayout>
