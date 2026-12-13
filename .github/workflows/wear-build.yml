@@ -10,6 +10,8 @@ on:
 jobs:
   wear-debug:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_COMPILE_SDK: "36"
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -22,8 +24,8 @@ jobs:
 
       - name: Install Android platform
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37" "build-tools;37.0.0"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Provide CI-only Gradle properties
         run: |
