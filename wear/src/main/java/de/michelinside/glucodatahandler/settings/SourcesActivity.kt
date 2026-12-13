@@ -1,11 +1,13 @@
 package de.michelinside.glucodatahandler.settings
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import de.michelinside.glucodatahandler.common.utils.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
+import android.widget.Button
 import de.michelinside.glucodatahandler.R
 import de.michelinside.glucodatahandler.common.BuildConfig
 import de.michelinside.glucodatahandler.common.Constants
@@ -15,6 +17,7 @@ class SourcesActivity : AppCompatActivity() {
 
     private lateinit var sharedPref: SharedPreferences
     private lateinit var switchLibreSource: SwitchCompat
+    private lateinit var buttonLibreSettings: Button
     private lateinit var switchDexcomShareSource: SwitchCompat
     private lateinit var switchNightscoutSource: SwitchCompat
     private lateinit var switchMedtrumSource: SwitchCompat
@@ -25,6 +28,11 @@ class SourcesActivity : AppCompatActivity() {
             setContentView(R.layout.activity_sources)
 
             sharedPref = this.getSharedPreferences(Constants.SHARED_PREF_TAG, Context.MODE_PRIVATE)
+
+            buttonLibreSettings = findViewById(R.id.buttonLibreSettings)
+            buttonLibreSettings.setOnClickListener {
+                startActivity(Intent(this, LibreLinkUpSettingsActivity::class.java))
+            }
 
             switchLibreSource = findViewById(R.id.switchLibreSource)
             switchLibreSource.isChecked = sharedPref.getBoolean(Constants.SHARED_PREF_LIBRE_ENABLED, false)
